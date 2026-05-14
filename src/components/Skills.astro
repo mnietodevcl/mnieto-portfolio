@@ -1,0 +1,142 @@
+---
+import { profile } from "../data/profile";
+import type { IconType } from "react-icons";
+
+import { FaReact, FaGitAlt, FaCode, FaDatabase } from "react-icons/fa";
+import {
+  SiAstro,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPython,
+  SiFastapi,
+  SiDjango,
+  SiPostgresql,
+  SiMysql,
+  SiTypescript,
+  SiTailwindcss,
+  SiGithub,
+} from "react-icons/si";
+import { TbSql } from "react-icons/tb";
+import { BsFileEarmarkCodeFill } from "react-icons/bs";
+
+const iconMap: Record<string, IconType> = {
+  react: FaReact,
+  astro: SiAstro,
+  nextjs: SiNextdotjs,
+  nodejs: SiNodedotjs,
+  python: SiPython,
+  fastapi: SiFastapi,
+  django: SiDjango,
+  sql: TbSql,
+  postgresql: SiPostgresql,
+  mysql: SiMysql,
+  typescript: SiTypescript,
+  tailwind: SiTailwindcss,
+  git: FaGitAlt,
+  github: SiGithub,
+  requirements: BsFileEarmarkCodeFill,
+  modeling: FaDatabase,
+  default: FaCode,
+};
+
+const badgeClasses: Record<string, string> = {
+  frontend:
+    "border-cyan-500/25 bg-cyan-500/[0.06] hover:border-cyan-400/60 hover:bg-cyan-500/[0.12]",
+  backend:
+    "border-emerald-500/25 bg-emerald-500/[0.06] hover:border-emerald-400/60 hover:bg-emerald-500/[0.12]",
+  database:
+    "border-violet-500/25 bg-violet-500/[0.06] hover:border-violet-400/60 hover:bg-violet-500/[0.12]",
+  tooling:
+    "border-amber-500/25 bg-amber-500/[0.06] hover:border-amber-400/60 hover:bg-amber-500/[0.12]",
+  analysis:
+    "border-fuchsia-500/25 bg-fuchsia-500/[0.06] hover:border-fuchsia-400/60 hover:bg-fuchsia-500/[0.12]",
+  default:
+    "border-white/10 bg-white/[0.03] hover:border-blue-500/40 hover:bg-blue-500/10",
+};
+
+const iconBoxClasses: Record<string, string> = {
+  frontend: "text-cyan-300",
+  backend: "text-emerald-300",
+  database: "text-violet-300",
+  tooling: "text-amber-300",
+  analysis: "text-fuchsia-300",
+  default: "text-white",
+};
+
+const legends = [
+  {
+    label: "Frontend",
+    dot: "bg-cyan-400",
+  },
+  {
+    label: "Backend",
+    dot: "bg-emerald-400",
+  },
+  {
+    label: "Base de datos",
+    dot: "bg-violet-400",
+  },
+  {
+    label: "Herramientas",
+    dot: "bg-amber-400",
+  },
+  {
+    label: "Análisis",
+    dot: "bg-fuchsia-400",
+  },
+];
+---
+
+<section id="tecnologias" class="px-5 py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-12">
+      <p class="mb-3 text-sm font-medium uppercase tracking-[0.3em] text-blue-400">
+        Tecnologías
+      </p>
+
+      <h2 class="max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-5xl">
+        Stack técnico orientado al desarrollo web moderno.
+      </h2>
+
+      <p class="mt-4 max-w-2xl text-sm leading-7 text-zinc-500">
+        Tecnologías y herramientas con las que desarrollo interfaces, APIs,
+        lógica de negocio y soluciones orientadas a datos.
+      </p>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {profile.skills.map((skill) => {
+        const Icon = iconMap[skill.icon] ?? iconMap.default;
+        const badgeClass =
+          badgeClasses[skill.category] ?? badgeClasses.default;
+        const iconBoxClass =
+          iconBoxClasses[skill.category] ?? iconBoxClasses.default;
+
+        return (
+          <div
+            class={`group flex items-center gap-3 rounded-2xl border px-4 py-4 transition duration-300 ${badgeClass}`}
+          >
+            <div
+              class={`flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-black/40 transition group-hover:scale-110 ${iconBoxClass}`}
+            >
+              <Icon className="h-5 w-5" />
+            </div>
+
+            <span class="text-sm font-semibold text-white">
+              {skill.name}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+      {legends.map((item) => (
+        <div class="flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-3 py-2 text-xs text-zinc-300">
+          <span class={`h-2.5 w-2.5 rounded-full ${item.dot}`}></span>
+          {item.label}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section id="contacto" class="border-t border-white/10 px-5 py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top_right,#2563eb40,transparent_35%),#080808] p-8 md:p-12">
+      <p class="mb-3 text-sm font-medium uppercase tracking-[0.3em] text-blue-400">
+        Contacto
+      </p>
+
+      <h2 class="max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-5xl">
+        ¿Tienes una idea, proyecto o una oportunidad laboral?
+      </h2>
+
+      <p class="mt-6 max-w-2xl text-base leading-8 text-zinc-400">
+        Estoy abierto a oportunidades como Desarrollador Full Stack Junior,
+        Backend Junior, Frontend Junior o Analista Programador. También puedo
+        apoyar en sitios web, APIs, sistemas internos y soluciones digitales.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={`mailto:${profile.email}`}
+          class="rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+        >
+          Enviar correo
+        </a>
+
+        <a
+          href={profile.links.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          class="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/5"
+        >
+          LinkedIn
+        </a>
+
+        <a
+          href={profile.links.github}
+          target="_blank"
+          rel="noreferrer"
+          class="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/5"
+        >
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

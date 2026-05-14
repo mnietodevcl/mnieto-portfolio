@@ -1,0 +1,73 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section id="sobre-mi" class="border-t border-white/10 px-5 py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-12">
+      <p class="mb-3 text-sm font-medium uppercase tracking-[0.3em] text-blue-400">
+        Sobre mí
+      </p>
+
+      <h2 class="max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-5xl">
+        Combino análisis, desarrollo y criterio técnico para construir soluciones útiles.
+      </h2>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-[1.2fr_0.8fr]">
+      <div class="rounded-[2rem] border border-white/10 bg-white/[0.03] p-8">
+        <div class="space-y-5 text-base leading-8 text-zinc-400">
+          <p>
+            Me enfoco en entender primero el problema antes de escribir código.
+            Para mí, una buena solución digital no solo debe verse bien, también
+            debe ser clara, mantenible y responder a una necesidad real del
+            negocio o del usuario.
+          </p>
+
+          <p>
+            Tengo experiencia trabajando con desarrollo web, APIs, bases de
+            datos e integración de servicios, participando en proyectos donde
+            fue necesario analizar requerimientos, estructurar funcionalidades
+            y documentar procesos técnicos.
+          </p>
+
+          <p>
+            Mi forma de trabajo se basa en el orden, la mejora continua y la
+            responsabilidad técnica. Busco construir productos simples de usar,
+            bien organizados por dentro y preparados para seguir creciendo.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-4">
+        <div class="rounded-[1.5rem] border border-white/10 bg-black p-6 transition hover:border-blue-500/40 hover:bg-blue-500/10">
+          <p class="text-sm text-zinc-500">Enfoque de trabajo</p>
+          <p class="mt-2 text-xl font-semibold text-white">
+            Análisis antes de desarrollar
+          </p>
+        </div>
+
+        <div class="rounded-[1.5rem] border border-white/10 bg-black p-6 transition hover:border-blue-500/40 hover:bg-blue-500/10">
+          <p class="text-sm text-zinc-500">Área principal</p>
+          <p class="mt-2 text-xl font-semibold text-white">
+            Web, APIs y bases de datos
+          </p>
+        </div>
+
+        <div class="rounded-[1.5rem] border border-white/10 bg-black p-6 transition hover:border-blue-500/40 hover:bg-blue-500/10">
+          <p class="text-sm text-zinc-500">Propuesta de valor</p>
+          <p class="mt-2 text-xl font-semibold text-white">
+            Soluciones claras, funcionales y escalables
+          </p>
+        </div>
+
+        <div class="rounded-[1.5rem] border border-white/10 bg-black p-6 transition hover:border-blue-500/40 hover:bg-blue-500/10">
+          <p class="text-sm text-zinc-500">Ubicación</p>
+          <p class="mt-2 text-xl font-semibold text-white">
+            {profile.location}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

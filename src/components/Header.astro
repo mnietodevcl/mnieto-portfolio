@@ -1,0 +1,35 @@
+---
+import { profile } from "../data/profile";
+---
+
+<header class="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-black/60 backdrop-blur-xl">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+    <a href="#inicio" class="flex items-center gap-3">
+      <img
+        src="/logo-white.png"
+        alt="Logo mnieto.cl"
+        class="h-9 w-9 object-contain"
+      />
+      <span class="text-sm font-semibold tracking-wide text-white">
+        {profile.brand}
+      </span>
+    </a>
+
+    <div class="hidden items-center gap-7 text-sm text-zinc-400 md:flex">
+      <a href="#sobre-mi" class="transition hover:text-white">Sobre mí</a>
+      <a href="#tecnologias" class="transition hover:text-white">Tecnologías</a>
+      <a href="#proyectos" class="transition hover:text-white">Proyectos</a>
+      <a href="#experiencia" class="transition hover:text-white">Experiencia</a>
+      <a href="#contacto" class="transition hover:text-white">Contacto</a>
+    </div>
+
+    <a
+      href={profile.links.linkedin}
+      target="_blank"
+      rel="noreferrer"
+      class="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white transition hover:border-blue-500 hover:bg-blue-500/10"
+    >
+      LinkedIn
+    </a>
+  </nav>
+</header>

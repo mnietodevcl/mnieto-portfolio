@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Skills from "../components/Skills.astro";
+import Projects from "../components/Projects.astro";
+import Experience from "../components/Experience.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Miguel Nieto | Desarrollador Web Full Stack Junior en Chile"
+  description="Portafolio personal de Miguel Nieto, desarrollador web Full Stack Junior en Chile. Desarrollo sitios web modernos, APIs REST, interfaces responsivas, sistemas web y soluciones digitales con Astro, React, TypeScript, Node.js, Python y FastAPI."
+  url="https://mnieto.cl/"
+  image="https://mnieto.cl/og-image.png"
+>
+  <Header />
+
+  <main>
+    <Hero />
+    <About />
+    <Skills />
+    <Projects />
+    <Experience />
+    <Contact />
+  </main>
+
+  <Footer />
+</Layout>

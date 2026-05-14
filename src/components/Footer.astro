@@ -1,0 +1,16 @@
+---
+import { profile } from "../data/profile";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/10 px-5 py-8">
+  <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 text-sm text-zinc-500 md:flex-row md:items-center">
+    <div class="flex items-center gap-3">
+      <img src="/logo-white.png" alt="Logo mnieto.cl" class="h-8 w-8 object-contain" />
+    </div>
+
+    <p>
+      © {year} {profile.name}. Desarrollado con Astro, React, TypeScript y Tailwind CSS.
+    </p>
+  </div>
+</footer>

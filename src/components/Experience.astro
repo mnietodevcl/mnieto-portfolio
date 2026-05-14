@@ -1,0 +1,304 @@
+---
+import { profile } from "../data/profile";
+import type { IconType } from "react-icons";
+
+import { FaCode, FaUsers } from "react-icons/fa";
+import {
+  SiAstro,
+  SiReact,
+  SiTypescript,
+  SiTailwindcss,
+  SiGit,
+  SiGithub,
+  SiPython,
+  SiFastapi,
+  SiJavascript,
+  SiNodedotjs,
+  SiGraphql,
+  SiPostgresql,
+  SiPrisma,
+  SiJira,
+} from "react-icons/si";
+
+function calculateExperienceMonths(startDate: string, endDate?: string | null) {
+  const start = new Date(startDate);
+  const end = endDate ? new Date(endDate) : new Date();
+
+  const years = end.getFullYear() - start.getFullYear();
+  const months = end.getMonth() - start.getMonth();
+
+  const totalMonths = years * 12 + months + 1;
+
+  if (totalMonths <= 0) {
+    return "Menos de 1 mes";
+  }
+
+  if (totalMonths < 12) {
+    return `${totalMonths} ${totalMonths === 1 ? "mes" : "meses"}`;
+  }
+
+  const totalYears = Math.floor(totalMonths / 12);
+  const remainingMonths = totalMonths % 12;
+
+  if (remainingMonths === 0) {
+    return `${totalYears} ${totalYears === 1 ? "año" : "años"}`;
+  }
+
+  return `${totalYears} ${totalYears === 1 ? "año" : "años"} y ${remainingMonths} ${
+    remainingMonths === 1 ? "mes" : "meses"
+  }`;
+}
+
+const getInitials = (name: string) => {
+  return name
+    .split(" ")
+    .slice(0, 2)
+    .map((word) => word.charAt(0))
+    .join("")
+    .toUpperCase();
+};
+
+type TechStyle = {
+  icon: IconType;
+  className: string;
+  iconClass: string;
+};
+
+const techStyles: Record<string, TechStyle> = {
+  Astro: {
+    icon: SiAstro,
+    className:
+      "border-cyan-500/30 bg-cyan-500/10 text-cyan-200 shadow-[0_0_0_1px_rgba(6,182,212,0.08)]",
+    iconClass: "text-cyan-300",
+  },
+  React: {
+    icon: SiReact,
+    className:
+      "border-cyan-500/30 bg-cyan-500/10 text-cyan-200 shadow-[0_0_0_1px_rgba(6,182,212,0.08)]",
+    iconClass: "text-cyan-300",
+  },
+  TypeScript: {
+    icon: SiTypescript,
+    className:
+      "border-blue-500/30 bg-blue-500/10 text-blue-200 shadow-[0_0_0_1px_rgba(59,130,246,0.08)]",
+    iconClass: "text-blue-300",
+  },
+  "Tailwind CSS": {
+    icon: SiTailwindcss,
+    className:
+      "border-sky-500/30 bg-sky-500/10 text-sky-200 shadow-[0_0_0_1px_rgba(14,165,233,0.08)]",
+    iconClass: "text-sky-300",
+  },
+  Git: {
+    icon: SiGit,
+    className:
+      "border-orange-500/30 bg-orange-500/10 text-orange-200 shadow-[0_0_0_1px_rgba(249,115,22,0.08)]",
+    iconClass: "text-orange-300",
+  },
+  GitHub: {
+    icon: SiGithub,
+    className:
+      "border-zinc-500/30 bg-zinc-500/10 text-zinc-200 shadow-[0_0_0_1px_rgba(113,113,122,0.08)]",
+    iconClass: "text-zinc-100",
+  },
+  Scrum: {
+    icon: FaUsers,
+    className:
+      "border-indigo-500/30 bg-indigo-500/10 text-indigo-200 shadow-[0_0_0_1px_rgba(99,102,241,0.08)]",
+    iconClass: "text-indigo-300",
+  },
+  Python: {
+    icon: SiPython,
+    className:
+      "border-yellow-500/30 bg-yellow-500/10 text-yellow-200 shadow-[0_0_0_1px_rgba(234,179,8,0.08)]",
+    iconClass: "text-yellow-300",
+  },
+  FastAPI: {
+    icon: SiFastapi,
+    className:
+      "border-emerald-500/30 bg-emerald-500/10 text-emerald-200 shadow-[0_0_0_1px_rgba(16,185,129,0.08)]",
+    iconClass: "text-emerald-300",
+  },
+  JavaScript: {
+    icon: SiJavascript,
+    className:
+      "border-yellow-500/30 bg-yellow-500/10 text-yellow-200 shadow-[0_0_0_1px_rgba(234,179,8,0.08)]",
+    iconClass: "text-yellow-300",
+  },
+  "Node.js": {
+    icon: SiNodedotjs,
+    className:
+      "border-emerald-500/30 bg-emerald-500/10 text-emerald-200 shadow-[0_0_0_1px_rgba(16,185,129,0.08)]",
+    iconClass: "text-emerald-300",
+  },
+  GraphQL: {
+    icon: SiGraphql,
+    className:
+      "border-pink-500/30 bg-pink-500/10 text-pink-200 shadow-[0_0_0_1px_rgba(236,72,153,0.08)]",
+    iconClass: "text-pink-300",
+  },
+  PostgreSQL: {
+    icon: SiPostgresql,
+    className:
+      "border-indigo-500/30 bg-indigo-500/10 text-indigo-200 shadow-[0_0_0_1px_rgba(99,102,241,0.08)]",
+    iconClass: "text-indigo-300",
+  },
+  "Prisma ORM": {
+    icon: SiPrisma,
+    className:
+      "border-teal-500/30 bg-teal-500/10 text-teal-200 shadow-[0_0_0_1px_rgba(20,184,166,0.08)]",
+    iconClass: "text-teal-300",
+  },
+  Jira: {
+    icon: SiJira,
+    className:
+      "border-blue-500/30 bg-blue-500/10 text-blue-200 shadow-[0_0_0_1px_rgba(59,130,246,0.08)]",
+    iconClass: "text-blue-300",
+  },
+  default: {
+    icon: FaCode,
+    className:
+      "border-white/10 bg-white/5 text-zinc-200 shadow-[0_0_0_1px_rgba(255,255,255,0.03)]",
+    iconClass: "text-zinc-300",
+  },
+};
+---
+
+<section id="experiencia" class="border-t border-white/10 px-5 py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="mb-3 text-sm font-medium uppercase tracking-[0.3em] text-blue-400">
+          Experiencia
+        </p>
+
+        <h2 class="max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-5xl">
+          Experiencia práctica construyendo soluciones digitales.
+        </h2>
+      </div>
+
+      <p class="max-w-sm text-sm leading-6 text-zinc-500">
+        Participación en desarrollo web, APIs, bases de datos, documentación
+        técnica y proyectos colaborativos.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6">
+        <p class="text-sm text-zinc-500">Enfoque</p>
+        <p class="mt-2 text-xl font-semibold text-white">
+          Desarrollo Full Stack
+        </p>
+      </div>
+
+      <div class="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6">
+        <p class="text-sm text-zinc-500">Áreas aplicadas</p>
+        <p class="mt-2 text-xl font-semibold text-white">
+          Web, APIs y datos
+        </p>
+      </div>
+
+      <div class="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6">
+        <p class="text-sm text-zinc-500">Forma de trabajo</p>
+        <p class="mt-2 text-xl font-semibold text-white">
+          Colaboración ágil
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 space-y-8">
+      {profile.experience.map((item, index) => {
+        const duration = item.startDate
+          ? calculateExperienceMonths(item.startDate, item.endDate)
+          : "";
+
+        const isLast = index === profile.experience.length - 1;
+
+        return (
+          <article class="relative md:pl-24">
+            <div class="absolute left-0 top-6 z-20 hidden h-12 w-12 items-center justify-center rounded-2xl border border-blue-500/30 bg-blue-500/10 text-sm font-bold text-blue-200 shadow-lg shadow-blue-950/30 md:flex">
+              {getInitials(item.company)}
+            </div>
+
+            {!isLast && (
+              <div class="absolute left-6 top-[4.5rem] bottom-[-2rem] z-0 hidden w-px -translate-x-1/2 bg-gradient-to-b from-blue-400/80 via-blue-500/35 to-transparent md:block"></div>
+            )}
+
+            <div class="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] transition duration-300 hover:border-blue-500/40 hover:bg-blue-500/[0.06]">
+              <div class="border-b border-white/10 bg-gradient-to-br from-blue-500/10 to-transparent p-7">
+                <div class="flex flex-col justify-between gap-5 md:flex-row md:items-start">
+                  <div>
+                    <div class="mb-4 flex flex-wrap items-center gap-2">
+                      <span class="rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300">
+                        {item.type}
+                      </span>
+
+                      {duration && (
+                        <span class="rounded-full border border-white/10 bg-black/30 px-3 py-1 text-xs text-zinc-400">
+                          {duration}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-white">
+                      {item.position}
+                    </h3>
+
+                    {item.companyUrl ? (
+                      <a
+                        href={item.companyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="mt-2 inline-flex text-sm font-medium text-blue-300 transition hover:text-blue-200"
+                      >
+                        {item.company}
+                      </a>
+                    ) : (
+                      <p class="mt-2 text-sm font-medium text-blue-300">
+                        {item.company}
+                      </p>
+                    )}
+                  </div>
+
+                  <p class="text-sm text-zinc-500 md:text-right">
+                    {item.period}
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-7">
+                <p class="max-w-4xl text-sm leading-7 text-zinc-400">
+                  {item.description}
+                </p>
+
+                <div class="mt-6 grid gap-3 md:grid-cols-2">
+                  {item.tasks.map((task) => (
+                    <div class="rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-sm leading-6 text-zinc-300">
+                      {task}
+                    </div>
+                  ))}
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-3">
+                  {item.technologies.map((tech) => {
+                    const style = techStyles[tech] ?? techStyles.default;
+                    const Icon = style.icon;
+
+                    return (
+                      <span
+                        class={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium leading-none backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 ${style.className}`}
+                      >
+                        <Icon className={`h-4 w-4 ${style.iconClass}`} />
+                        <span>{tech}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

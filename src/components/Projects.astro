@@ -1,0 +1,328 @@
+---
+import { profile } from "../data/profile";
+import type { IconType } from "react-icons";
+
+import { FaDatabase, FaServer, FaChartBar, FaCode } from "react-icons/fa";
+import { TbApi, TbSeo } from "react-icons/tb";
+import {
+  SiAstro,
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiTailwindcss,
+  SiDjango,
+  SiPython,
+  SiPostgresql,
+  SiFastapi,
+  SiVite,
+  SiGithub,
+  SiVercel,
+  SiSwagger,
+  SiOpenapiinitiative,
+  SiGit,
+} from "react-icons/si";
+
+const projectAccentClasses = [
+  "from-blue-500/20 to-cyan-500/5 border-blue-500/20",
+  "from-violet-500/20 to-blue-500/5 border-violet-500/20",
+  "from-emerald-500/20 to-cyan-500/5 border-emerald-500/20",
+  "from-amber-500/20 to-orange-500/5 border-amber-500/20",
+  "from-fuchsia-500/20 to-violet-500/5 border-fuchsia-500/20",
+];
+
+const getInitials = (title: string) => {
+  return title
+    .split(" ")
+    .slice(0, 2)
+    .map((word) => word.charAt(0))
+    .join("")
+    .toUpperCase();
+};
+
+type TagStyle = {
+  icon: IconType;
+  className: string;
+  iconClass: string;
+};
+
+const tagStyles: Record<string, TagStyle> = {
+  Astro: {
+    icon: SiAstro,
+    className:
+      "border-cyan-500/30 bg-cyan-500/10 text-cyan-200 shadow-[0_0_0_1px_rgba(6,182,212,0.08)]",
+    iconClass: "text-cyan-300",
+  },
+  React: {
+    icon: SiReact,
+    className:
+      "border-cyan-500/30 bg-cyan-500/10 text-cyan-200 shadow-[0_0_0_1px_rgba(6,182,212,0.08)]",
+    iconClass: "text-cyan-300",
+  },
+  "Next.js": {
+    icon: SiNextdotjs,
+    className:
+      "border-zinc-500/30 bg-zinc-500/10 text-zinc-200 shadow-[0_0_0_1px_rgba(113,113,122,0.08)]",
+    iconClass: "text-zinc-100",
+  },
+  TypeScript: {
+    icon: SiTypescript,
+    className:
+      "border-blue-500/30 bg-blue-500/10 text-blue-200 shadow-[0_0_0_1px_rgba(59,130,246,0.08)]",
+    iconClass: "text-blue-300",
+  },
+  "Tailwind CSS": {
+    icon: SiTailwindcss,
+    className:
+      "border-sky-500/30 bg-sky-500/10 text-sky-200 shadow-[0_0_0_1px_rgba(14,165,233,0.08)]",
+    iconClass: "text-sky-300",
+  },
+  Django: {
+    icon: SiDjango,
+    className:
+      "border-emerald-500/30 bg-emerald-500/10 text-emerald-200 shadow-[0_0_0_1px_rgba(16,185,129,0.08)]",
+    iconClass: "text-emerald-300",
+  },
+  Python: {
+    icon: SiPython,
+    className:
+      "border-yellow-500/30 bg-yellow-500/10 text-yellow-200 shadow-[0_0_0_1px_rgba(234,179,8,0.08)]",
+    iconClass: "text-yellow-300",
+  },
+  PostgreSQL: {
+    icon: SiPostgresql,
+    className:
+      "border-indigo-500/30 bg-indigo-500/10 text-indigo-200 shadow-[0_0_0_1px_rgba(99,102,241,0.08)]",
+    iconClass: "text-indigo-300",
+  },
+  FastAPI: {
+    icon: SiFastapi,
+    className:
+      "border-emerald-500/30 bg-emerald-500/10 text-emerald-200 shadow-[0_0_0_1px_rgba(16,185,129,0.08)]",
+    iconClass: "text-emerald-300",
+  },
+  Vite: {
+    icon: SiVite,
+    className:
+      "border-violet-500/30 bg-violet-500/10 text-violet-200 shadow-[0_0_0_1px_rgba(139,92,246,0.08)]",
+    iconClass: "text-violet-300",
+  },
+  GitHub: {
+    icon: SiGithub,
+    className:
+      "border-zinc-500/30 bg-zinc-500/10 text-zinc-200 shadow-[0_0_0_1px_rgba(113,113,122,0.08)]",
+    iconClass: "text-zinc-100",
+  },
+  Git: {
+    icon: SiGit,
+    className:
+      "border-orange-500/30 bg-orange-500/10 text-orange-200 shadow-[0_0_0_1px_rgba(249,115,22,0.08)]",
+    iconClass: "text-orange-300",
+  },
+  Vercel: {
+    icon: SiVercel,
+    className:
+      "border-zinc-500/30 bg-zinc-500/10 text-zinc-200 shadow-[0_0_0_1px_rgba(113,113,122,0.08)]",
+    iconClass: "text-white",
+  },
+  Swagger: {
+    icon: SiSwagger,
+    className:
+      "border-lime-500/30 bg-lime-500/10 text-lime-200 shadow-[0_0_0_1px_rgba(132,204,22,0.08)]",
+    iconClass: "text-lime-300",
+  },
+  OpenAPI: {
+    icon: SiOpenapiinitiative,
+    className:
+      "border-green-500/30 bg-green-500/10 text-green-200 shadow-[0_0_0_1px_rgba(34,197,94,0.08)]",
+    iconClass: "text-green-300",
+  },
+  SEO: {
+    icon: TbSeo,
+    className:
+      "border-pink-500/30 bg-pink-500/10 text-pink-200 shadow-[0_0_0_1px_rgba(236,72,153,0.08)]",
+    iconClass: "text-pink-300",
+  },
+  "API REST": {
+    icon: TbApi,
+    className:
+      "border-emerald-500/30 bg-emerald-500/10 text-emerald-200 shadow-[0_0_0_1px_rgba(16,185,129,0.08)]",
+    iconClass: "text-emerald-300",
+  },
+  "SQL Server": {
+    icon: FaDatabase,
+    className:
+      "border-blue-500/30 bg-blue-500/10 text-blue-200 shadow-[0_0_0_1px_rgba(59,130,246,0.08)]",
+    iconClass: "text-blue-300",
+  },
+  SSIS: {
+    icon: FaServer,
+    className:
+      "border-purple-500/30 bg-purple-500/10 text-purple-200 shadow-[0_0_0_1px_rgba(168,85,247,0.08)]",
+    iconClass: "text-purple-300",
+  },
+  "Power BI": {
+    icon: FaChartBar,
+    className:
+      "border-yellow-500/30 bg-yellow-500/10 text-yellow-200 shadow-[0_0_0_1px_rgba(234,179,8,0.08)]",
+    iconClass: "text-yellow-300",
+  },
+  "Data Warehouse": {
+    icon: FaDatabase,
+    className:
+      "border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-200 shadow-[0_0_0_1px_rgba(217,70,239,0.08)]",
+    iconClass: "text-fuchsia-300",
+  },
+  default: {
+    icon: FaCode,
+    className:
+      "border-white/10 bg-white/5 text-zinc-200 shadow-[0_0_0_1px_rgba(255,255,255,0.03)]",
+    iconClass: "text-zinc-300",
+  },
+};
+---
+
+<section id="proyectos" class="border-t border-white/10 px-5 py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="mb-3 text-sm font-medium uppercase tracking-[0.3em] text-blue-400">
+          Proyectos
+        </p>
+
+        <h2 class="max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-5xl">
+          Soluciones digitales, proyectos colaborativos y desarrollo aplicado.
+        </h2>
+      </div>
+
+      <p class="max-w-sm text-sm leading-6 text-zinc-500">
+        Selección de proyectos donde aplico desarrollo web, backend, APIs,
+        bases de datos, análisis y despliegue de soluciones.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {profile.projects.map((project, index) => {
+        const accentClass =
+          projectAccentClasses[index % projectAccentClasses.length];
+
+        const hasDemo = project.demoUrl && project.demoUrl !== "#";
+        const hasGithub = project.githubUrl && project.githubUrl !== "#";
+        const projectLogo = "logo" in project ? project.logo : "";
+
+        return (
+          <article
+            class={`group overflow-hidden rounded-[2rem] border bg-white/[0.03] transition duration-300 hover:-translate-y-1 hover:bg-white/[0.05] ${accentClass}`}
+          >
+            <div class="relative overflow-hidden border-b border-white/10 bg-black">
+              <div class={`absolute inset-0 bg-gradient-to-br ${accentClass}`}></div>
+
+              <img
+                src={project.image}
+                alt={`Imagen del proyecto ${project.title}`}
+                loading="lazy"
+                class="relative h-56 w-full object-cover object-top opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+              />
+
+              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+
+              <div class="absolute left-5 top-5 flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-2 text-lg font-bold text-white backdrop-blur-sm">
+                {projectLogo ? (
+                  <img
+                    src={projectLogo}
+                    alt={`Logo de ${project.title}`}
+                    loading="lazy"
+                    class="h-full w-full object-contain"
+                  />
+                ) : (
+                  <span>{getInitials(project.title)}</span>
+                )}
+              </div>
+
+              <span class="absolute right-5 top-5 rounded-full border border-white/10 bg-black/60 px-3 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur">
+                {project.status}
+              </span>
+
+              <div class="absolute bottom-5 left-5 right-5 flex flex-wrap gap-2">
+                <span class="rounded-full border border-white/10 bg-black/60 px-3 py-1 text-xs text-blue-200 backdrop-blur">
+                  {project.type}
+                </span>
+
+                <span class="rounded-full border border-white/10 bg-black/60 px-3 py-1 text-xs text-zinc-300 backdrop-blur">
+                  {project.period}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-7">
+              <h3 class="text-2xl font-semibold text-white">
+                {project.title}
+              </h3>
+
+              <p class="mt-4 text-sm leading-7 text-zinc-400">
+                {project.description}
+              </p>
+
+              <div class="mt-5 rounded-2xl border border-white/10 bg-black/30 p-4">
+                <p class="mb-1 text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
+                  Resultado / objetivo
+                </p>
+
+                <p class="text-sm leading-6 text-zinc-300">
+                  {project.result}
+                </p>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-3">
+                {project.tags.map((tag) => {
+                  const style = tagStyles[tag] ?? tagStyles.default;
+                  const Icon = style.icon;
+
+                  return (
+                    <span
+                      class={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium leading-none backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 ${style.className}`}
+                    >
+                      <Icon className={`h-4 w-4 ${style.iconClass}`} />
+                      <span>{tag}</span>
+                    </span>
+                  );
+                })}
+              </div>
+
+              <div class="mt-7 flex flex-wrap gap-3">
+                {hasDemo ? (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition hover:bg-blue-400"
+                  >
+                    Ver demo
+                  </a>
+                ) : (
+                  <span class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-zinc-500">
+                    Demo próximamente
+                  </span>
+                )}
+
+                {hasGithub ? (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/5"
+                  >
+                    GitHub
+                  </a>
+                ) : (
+                  <span class="rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-zinc-500">
+                    Repositorio privado
+                  </span>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

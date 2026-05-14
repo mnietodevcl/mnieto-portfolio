@@ -1,0 +1,79 @@
+---
+import "../styles/global.css";
+
+const {
+  title = "Miguel Nieto | Desarrollador Web Full Stack Junior en Chile",
+  description = "Portafolio de Miguel Nieto, desarrollador web Full Stack Junior en Chile. Desarrollo sitios web modernos, APIs REST, interfaces responsivas y soluciones digitales con Astro, React, TypeScript, Node.js, Python y FastAPI.",
+  image = "https://mnieto.cl/og-image.png",
+  url = "https://mnieto.cl/",
+} = Astro.props;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Miguel Angel Nieto Gormaz",
+  alternateName: "Miguel Nieto",
+  jobTitle: "Desarrollador Web Full Stack Junior",
+  url: "https://mnieto.cl/",
+  image: "https://mnieto.cl/profile.png",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Melipilla",
+    addressRegion: "Región Metropolitana",
+    addressCountry: "CL",
+  },
+  knowsAbout: [
+    "Desarrollo web",
+    "Astro",
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Python",
+    "FastAPI",
+    "Django",
+    "PostgreSQL",
+    "APIs REST",
+    "Bases de datos",
+    "Tailwind CSS",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/miguelangelnietogormaz/",
+    "https://github.com/mnietodevcl",
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Miguel Angel Nieto Gormaz" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/png" href="/logo.png" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:site_name" content="mnieto.cl" />
+    <meta property="og:locale" content="es_CL" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+
+  <body>
+    <slot />
+  </body>
+</html>
